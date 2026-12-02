@@ -84,7 +84,7 @@ def create_app(test_config=None):
     @app.get("/health")
     def health():
         get_db().execute("SELECT 1").fetchone()
-        return jsonify(status="OK")
+        return jsonify(status="BROKEN")
 
     @app.get("/tasks")
     def list_tasks():
