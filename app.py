@@ -4,7 +4,7 @@ from flask import Flask, jsonify, request
 
 
 def add(a, b):
-    return a + b
+    return a - b
 
 
 def create_app():
