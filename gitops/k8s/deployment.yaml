@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: demo-app
 spec:
-  replicas: 2 # Pri deme zmenime v Gite na 4.
+  replicas: 4
   selector:
     matchLabels:
       app: demo-app
