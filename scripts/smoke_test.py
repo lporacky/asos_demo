@@ -26,8 +26,8 @@ def main():
             status, health = call("GET", "/health")
             if status == 200 and health == {"status": "OK"}:
                 break
-        except (URLError, TimeoutError):
-            pass
+        except (URLError, TimeoutError, ConnectionError) as error:
+            print(f"Waiting for application: {error}", flush=True)
         time.sleep(1)
     else:
         raise RuntimeError("Application did not become healthy")
