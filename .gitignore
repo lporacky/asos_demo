@@ -16,3 +16,9 @@ data/
 *.db-wal
 
 image.tar
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
