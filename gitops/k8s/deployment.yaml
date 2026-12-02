@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+spec:
+  replicas: 2 # Pri deme zmenime v Gite na 4.
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/lporacky/asos_demo:cce33cbc96e46a32959bce2f380a4ee1bb0126d6
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MESSAGE
+              value: "Hello from GitOps"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
